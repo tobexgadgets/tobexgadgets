@@ -407,7 +407,7 @@ const products = [
     icon: "fa-mobile-button",
     design: { size: "6.8-inch AMOLED", res: "3088 x 1440", refresh: "120Hz Adaptive", weight: "228 g" }, 
     performance: { chip: "Snapdragon 8 Gen 1", ram: "12 GB RAM", storage: "128GB - 1TB" }, 
-    camera: { main: "1080MP Main", ultrawide: "12MP Ultra-wide", telephoto: "Dual 10MP Zooms", selfie: "40MP Selfie" }, 
+    camera: { main: "108MP Main", ultrawide: "12MP Ultra-wide", telephoto: "Dual 10MP Zooms", selfie: "40MP Selfie" }, 
     battery: { capacity: "5,000 mAh", charging: "45W Fast", wireless: "Yes (Qi)" } 
   },
   { 
@@ -455,7 +455,7 @@ const products = [
     battery: { capacity: "5,000 mAh", charging: "45W Super Fast", wireless: "Yes (Qi)" } 
   },
 
-  // --- LAPTOPS (MACBOOK PRICE LIST) ---
+  // --- LAPTOPS (MACBOOK & STUDENT LAPTOPS) ---
   { 
     id: 50, name: "MacBook Air 2015", category: "laptops", type: "UK Used", 
     desc: "4GB/8GB RAM, 128GB/256GB SSD options available.", 
@@ -757,6 +757,62 @@ const products = [
   }
 ];
 
+// Global IntersectionObserver for smooth, staggered box scroll transitions
+let scrollRevealObserver = null;
+
+function initScrollReveal() {
+  const revealTargets = document.querySelectorAll(
+    ".reveal-section, .reveal-card, .lga-box, .swap-banner-card, .compare-column-card"
+  );
+
+  if (!("IntersectionObserver" in window)) {
+    revealTargets.forEach(function(el) {
+      el.classList.add("is-visible");
+    });
+    return;
+  }
+
+  if (!scrollRevealObserver) {
+    scrollRevealObserver = new IntersectionObserver(
+      function(entries, observer) {
+        let visibleBatchIndex = 0;
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const isBox =
+              el.classList.contains("reveal-card") ||
+              el.classList.contains("lga-box") ||
+              el.classList.contains("swap-banner-card") ||
+              el.classList.contains("compare-column-card");
+
+            if (isBox) {
+              el.style.transitionDelay = Math.min(visibleBatchIndex * 75, 450) + "ms";
+              visibleBatchIndex++;
+
+              setTimeout(function() {
+                el.style.transitionDelay = "0ms";
+              }, 850);
+            }
+
+            el.classList.add("is-visible");
+            observer.unobserve(el);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -40px 0px"
+      }
+    );
+  }
+
+  revealTargets.forEach(function(el) {
+    if (!el.classList.contains("is-visible")) {
+      scrollRevealObserver.observe(el);
+    }
+  });
+}
+
 // Handles hiding missing or broken images and inserting the FontAwesome icon fallback dynamically
 function handleImageError(imageElement, iconClass) {
   const parentContainer = imageElement.parentElement;
@@ -776,6 +832,7 @@ document.addEventListener("DOMContentLoaded", function() {
   setupFilterListeners();
   setupNativeDatalistSearch();
   setupScrollToTop();
+  initScrollReveal();
 });
 
 function setupThemeToggle() {
@@ -820,7 +877,7 @@ function setupNativeDatalistSearch() {
 
   const input1 = document.getElementById("compareInput1");
   const input2 = document.getElementById("compareInput2");
-  if (input1) input1.value = "iPhone XR";
+  if (input1) input1.value = "iPhone 13";
   if (input2) input2.value = "Samsung Galaxy S23 Ultra";
 
   const compareBtn = document.getElementById("triggerCompareBtn");
@@ -867,7 +924,7 @@ function renderComparisonGridFromInputs() {
   selectedProducts.forEach(function(dev) {
     const isCheapest = dev.numericPrice === minPrice;
     const colCard = document.createElement("div");
-    colCard.className = "compare-column-card";
+    colCard.className = "compare-column-card reveal-card";
 
     const design = dev.design || { size: "Standard Spec", res: "Standard HD", refresh: "Standard", weight: "N/A" };
     const perf = dev.performance || { chip: "Standard Processor", ram: "Standard RAM", storage: "Various options" };
@@ -917,6 +974,8 @@ function renderComparisonGridFromInputs() {
 
     gridContainer.appendChild(colCard);
   });
+
+  initScrollReveal();
 }
 
 function renderProducts(category) {
@@ -930,14 +989,18 @@ function renderProducts(category) {
 
   filtered.forEach(function(product) {
     const card = document.createElement("div");
-    card.className = "product-card";
+    card.className = "product-card reveal-card";
     
-    const waText = encodeURIComponent(
-      "Hello Tobex Gadgets! I am interested in buying: " + product.name + " (" + product.price + "). Is it available?"
+    const waBuyText = encodeURIComponent(
+      "Hello Tobex Gadgets! I want to buy (Outright): " + product.name + " (" + product.price + ").\nMy City/State: "
+    );
+
+    const waBnplText = encodeURIComponent(
+      "Hello Tobex Gadgets! I want to pay small small (Credit Direct BNPL link) for: " + product.name + " (" + product.price + ").\nMy City/State: "
     );
 
     const mediaHTML = product.image && product.image !== "" 
-      ? `<img src="${product.image}" alt="${product.name}" class="product-thumb" onerror="handleImageError(this, '${product.icon}')" />`
+      ? `<img src="${product.image}" alt="${product.name} price in Nigeria - TOBEX GADGETS" class="product-thumb" loading="lazy" onerror="handleImageError(this, '${product.icon}')" />`
       : `<div class="card-icon"><i class="fa-solid ${product.icon}"></i></div>`;
 
     card.innerHTML = `
@@ -948,12 +1011,19 @@ function renderProducts(category) {
       <h4 class="card-title">${product.name}</h4>
       <p class="card-desc">${product.desc}</p>
       <div class="card-price">${product.price}</div>
-      <a href="https://wa.me/2348092312691?text=${waText}" target="_blank" class="btn-buy-wa">
-        <i class="fa-brands fa-whatsapp"></i> Buy via WhatsApp
-      </a>
+      <div class="card-cta-stack">
+        <a href="https://wa.me/2348092312691?text=${waBuyText}" target="_blank" class="btn-buy-wa">
+          <i class="fa-brands fa-whatsapp"></i> Buy Outright (Nationwide)
+        </a>
+        <a href="https://wa.me/2348092312691?text=${waBnplText}" target="_blank" class="btn-buy-wa btn-bnpl">
+          <i class="fa-solid fa-credit-card"></i> Pay Small Small (Credit Direct)
+        </a>
+      </div>
     `;
     container.appendChild(card);
   });
+
+  initScrollReveal();
 }
 
 function setupFilterListeners() {
@@ -967,18 +1037,45 @@ function setupFilterListeners() {
   });
 }
 
-// Scroll to Top Logic
+// Top Scroll Progress Bar + Navbar Shadow + Back-to-Top Button
 function setupScrollToTop() {
   const scrollBtn = document.getElementById("backToTopBtn");
-  if (!scrollBtn) return;
+  const navbar = document.querySelector(".navbar");
 
-  window.addEventListener("scroll", function() {
-    if (window.scrollY > 300) {
-      scrollBtn.style.display = "flex";
-    } else {
-      scrollBtn.style.display = "none";
-    }
-  });
+  let progressBar = document.querySelector(".scroll-progress-bar");
+  if (!progressBar) {
+    progressBar = document.createElement("div");
+    progressBar.className = "scroll-progress-bar";
+    document.body.prepend(progressBar);
+  }
+
+  window.addEventListener(
+    "scroll",
+    function() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+
+      if (progressBar && docHeight > 0) {
+        const scrollPercent = Math.min((scrollTop / docHeight) * 100, 100);
+        progressBar.style.width = scrollPercent + "%";
+      }
+
+      if (navbar) {
+        if (scrollTop > 40) {
+          navbar.classList.add("scrolled");
+        } else {
+          navbar.classList.remove("scrolled");
+        }
+      }
+
+      if (scrollBtn) {
+        scrollBtn.style.display = scrollTop > 300 ? "flex" : "none";
+      }
+    },
+    { passive: true }
+  );
 }
 
 function scrollToTop() {
