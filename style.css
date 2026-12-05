@@ -11,8 +11,9 @@
   --radius: 12px;
 }
 
-/* Light Mode Overrides when data-theme="light" is active */
-[data-theme="light"] {
+/* Light Mode Overrides when data-theme="light" or body.light-theme is active */
+[data-theme="light"],
+body.light-theme {
   --bg-dark: #f1f5f9;
   --card-dark: #ffffff;
   --card-border: rgba(0, 0, 0, 0.1);
@@ -25,7 +26,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 html {
@@ -36,8 +37,8 @@ body {
   background-color: var(--bg-dark);
   color: var(--text-main);
   line-height: 1.5;
-  overflow-x: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 /* Top Scroll Progress Bar */
@@ -50,63 +51,64 @@ body {
   background: linear-gradient(90deg, #0066ff, #00c6ff, #25d366);
   z-index: 9999;
   pointer-events: none;
-  transition: width 0.08s linear;
 }
 
-/* Dynamic GPU-Accelerated Scroll Reveal Transitions */
-.reveal-section {
-  opacity: 0;
-  transform: translate3d(0, 28px, 0);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-              background-color 0.3s ease,
-              color 0.3s ease;
-  will-change: opacity, transform;
-}
-
-.reveal-section.is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-  will-change: auto;
-}
-
+/* Safe Scroll Reveal: Content stays visible unless JS marks html.js-reveal-ready */
+.reveal-section,
 .reveal-card,
 .lga-box,
 .swap-banner-card,
 .compare-column-card {
-  opacity: 0;
-  transform: translate3d(0, 34px, 0) scale(0.95);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.25s ease,
-              box-shadow 0.25s ease,
-              background-color 0.3s ease;
-  will-change: opacity, transform;
+  opacity: 1;
+  transform: none;
 }
 
-.reveal-card.is-visible,
-.lga-box.is-visible,
-.swap-banner-card.is-visible,
-.compare-column-card.is-visible {
+html.js-reveal-ready .reveal-section {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.js-reveal-ready .reveal-section.is-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-  will-change: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+html.js-reveal-ready .reveal-card,
+html.js-reveal-ready .lga-box,
+html.js-reveal-ready .swap-banner-card,
+html.js-reveal-ready .compare-column-card {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+html.js-reveal-ready .reveal-card.is-visible,
+html.js-reveal-ready .lga-box.is-visible,
+html.js-reveal-ready .swap-banner-card.is-visible,
+html.js-reveal-ready .compare-column-card.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 .reveal-card.is-visible:hover,
 .lga-box.is-visible:hover,
 .swap-banner-card.is-visible:hover {
-  transform: translate3d(0, -6px, 0) scale(1.01);
+  transform: translate3d(0, -4px, 0);
   border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 14px 30px rgba(0, 102, 255, 0.14);
+  box-shadow: 0 12px 24px rgba(0, 102, 255, 0.12);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal-section,
-  .reveal-card,
-  .lga-box,
-  .swap-banner-card,
-  .compare-column-card {
+  html.js-reveal-ready .reveal-section,
+  html.js-reveal-ready .reveal-card,
+  html.js-reveal-ready .lga-box,
+  html.js-reveal-ready .swap-banner-card,
+  html.js-reveal-ready .compare-column-card {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
@@ -130,13 +132,11 @@ body {
   align-items: center;
   padding: 12px 20px;
   background: var(--card-dark);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--card-border);
   position: sticky;
   top: 0;
   z-index: 100;
-  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
 .navbar.scrolled {
@@ -217,7 +217,8 @@ body {
   transform: scale(1.06);
 }
 
-[data-theme="light"] .theme-toggle-btn {
+[data-theme="light"] .theme-toggle-btn,
+body.light-theme .theme-toggle-btn {
   background: rgba(0, 0, 0, 0.05);
 }
 
@@ -307,7 +308,7 @@ body {
   justify-content: center;
   gap: 8px;
   color: var(--text-main);
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .pill:hover {
@@ -473,11 +474,11 @@ body {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .product-card:hover .product-thumb {
-  transform: scale(1.06);
+  transform: scale(1.05);
 }
 
 .card-tag {
@@ -653,7 +654,8 @@ body {
   text-align: right;
 }
 
-.spec-val.winner-highlight {
+.spec-val.winner-highlight,
+.price-badge.winner-highlight {
   background: var(--winner-green);
   border: 1px solid var(--winner-border);
   color: #16a34a;
@@ -809,7 +811,7 @@ body {
   justify-content: center;
   box-shadow: 0 4px 15px rgba(0, 102, 255, 0.4);
   z-index: 998;
-  transition: opacity 0.3s ease, transform 0.2s ease;
+  transition: opacity 0.25s ease, transform 0.2s ease;
 }
 
 #backToTopBtn:hover {

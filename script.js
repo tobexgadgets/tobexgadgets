@@ -757,8 +757,20 @@ const products = [
   }
 ];
 
-// Global IntersectionObserver for smooth, staggered box scroll transitions
 let scrollRevealObserver = null;
+let fallbackRevealTimer = null;
+
+function revealElement(el) {
+  el.classList.add("is-visible");
+  el.style.opacity = "1";
+  el.style.transform = "none";
+}
+
+function forceRevealAll() {
+  document
+    .querySelectorAll(".reveal-section, .reveal-card, .lga-box, .swap-banner-card, .compare-column-card")
+    .forEach(revealElement);
+}
 
 function initScrollReveal() {
   const revealTargets = document.querySelectorAll(
@@ -766,9 +778,7 @@ function initScrollReveal() {
   );
 
   if (!("IntersectionObserver" in window)) {
-    revealTargets.forEach(function(el) {
-      el.classList.add("is-visible");
-    });
+    revealTargets.forEach(revealElement);
     return;
   }
 
@@ -777,56 +787,69 @@ function initScrollReveal() {
       function(entries, observer) {
         let visibleBatchIndex = 0;
         entries.forEach(function(entry) {
-          if (entry.isIntersecting) {
-            const el = entry.target;
+          const el = entry.target;
+          const rect = entry.boundingClientRect;
+          const isInOrAboveViewport = entry.isIntersecting || rect.top < window.innerHeight;
+
+          if (isInOrAboveViewport) {
             const isBox =
               el.classList.contains("reveal-card") ||
               el.classList.contains("lga-box") ||
               el.classList.contains("swap-banner-card") ||
               el.classList.contains("compare-column-card");
 
-            if (isBox) {
-              el.style.transitionDelay = Math.min(visibleBatchIndex * 75, 450) + "ms";
+            if (isBox && entry.isIntersecting) {
+              el.style.transitionDelay = Math.min(visibleBatchIndex * 35, 175) + "ms";
               visibleBatchIndex++;
-
               setTimeout(function() {
                 el.style.transitionDelay = "0ms";
-              }, 850);
+              }, 450);
             }
 
-            el.classList.add("is-visible");
+            revealElement(el);
             observer.unobserve(el);
           }
         });
       },
       {
-        threshold: 0.1,
-        rootMargin: "0px 0px -40px 0px"
+        threshold: 0.01,
+        rootMargin: "120px 0px 120px 0px"
       }
     );
   }
 
   revealTargets.forEach(function(el) {
     if (!el.classList.contains("is-visible")) {
-      scrollRevealObserver.observe(el);
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 120) {
+        revealElement(el);
+      } else {
+        scrollRevealObserver.observe(el);
+      }
     }
   });
+
+  if (fallbackRevealTimer) {
+    clearTimeout(fallbackRevealTimer);
+  }
+  fallbackRevealTimer = setTimeout(forceRevealAll, 1200);
 }
 
 // Handles hiding missing or broken images and inserting the FontAwesome icon fallback dynamically
 function handleImageError(imageElement, iconClass) {
   const parentContainer = imageElement.parentElement;
-  imageElement.style.display = 'none';
-  
-  if (!parentContainer.querySelector('.icon-fallback')) {
-    const iconWrapper = document.createElement('div');
-    iconWrapper.className = 'card-icon icon-fallback';
+  imageElement.style.display = "none";
+
+  if (parentContainer && !parentContainer.querySelector(".icon-fallback")) {
+    const iconWrapper = document.createElement("div");
+    iconWrapper.className = "card-icon icon-fallback";
     iconWrapper.innerHTML = `<i class="fa-solid ${iconClass}"></i>`;
     parentContainer.appendChild(iconWrapper);
   }
 }
 
 document.addEventListener("DOMContentLoaded", function() {
+  document.documentElement.classList.add("js-reveal-ready");
   setupThemeToggle();
   renderProducts("all");
   setupFilterListeners();
@@ -835,30 +858,37 @@ document.addEventListener("DOMContentLoaded", function() {
   initScrollReveal();
 });
 
+window.addEventListener("load", forceRevealAll, { passive: true });
+
 function setupThemeToggle() {
   const toggleBtn = document.getElementById("themeToggleBtn");
   const themeIcon = document.getElementById("themeIcon");
   const htmlElement = document.documentElement;
 
-  const savedTheme = localStorage.getItem("tobex_theme");
-  if (savedTheme) {
-    htmlElement.setAttribute("data-theme", savedTheme);
-    if (savedTheme === "light") {
-      themeIcon.className = "fa-solid fa-sun";
-    }
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem("tobex_theme");
+  } catch (e) {}
+
+  if (savedTheme === "light") {
+    htmlElement.setAttribute("data-theme", "light");
+    document.body.classList.add("light-theme");
+    if (themeIcon) themeIcon.className = "fa-solid fa-sun";
   }
 
   if (toggleBtn) {
     toggleBtn.addEventListener("click", function() {
-      const currentTheme = htmlElement.getAttribute("data-theme");
-      if (currentTheme === "light") {
+      const isLight = htmlElement.getAttribute("data-theme") === "light";
+      if (isLight) {
         htmlElement.removeAttribute("data-theme");
-        localStorage.setItem("tobex_theme", "dark");
-        themeIcon.className = "fa-solid fa-moon";
+        document.body.classList.remove("light-theme");
+        try { localStorage.setItem("tobex_theme", "dark"); } catch (e) {}
+        if (themeIcon) themeIcon.className = "fa-solid fa-moon";
       } else {
         htmlElement.setAttribute("data-theme", "light");
-        localStorage.setItem("tobex_theme", "light");
-        themeIcon.className = "fa-solid fa-sun";
+        document.body.classList.add("light-theme");
+        try { localStorage.setItem("tobex_theme", "light"); } catch (e) {}
+        if (themeIcon) themeIcon.className = "fa-solid fa-sun";
       }
     });
   }
@@ -900,8 +930,8 @@ function renderComparisonGridFromInputs() {
   const queries = [query1, query2, query3].filter(function(q) { return q !== ""; });
   const gridContainer = document.getElementById("comparisonGrid");
   if (!gridContainer) return;
-  
-  gridContainer.style.setProperty('--col-count', queries.length);
+
+  gridContainer.style.setProperty("--col-count", queries.length);
   gridContainer.innerHTML = "";
 
   if (queries.length === 0) {
@@ -910,7 +940,7 @@ function renderComparisonGridFromInputs() {
   }
 
   const selectedProducts = queries.map(function(q) {
-    return products.find(function(p) { return p.name.toLowerCase() === q; }) || 
+    return products.find(function(p) { return p.name.toLowerCase() === q; }) ||
            products.find(function(p) { return p.name.toLowerCase().indexOf(q) !== -1; });
   }).filter(Boolean);
 
@@ -930,8 +960,8 @@ function renderComparisonGridFromInputs() {
     const perf = dev.performance || { chip: "Standard Processor", ram: "Standard RAM", storage: "Various options" };
     const bat = dev.battery || { capacity: "Standard Battery", charging: "Standard", wireless: "N/A" };
 
-    const mediaCompareHTML = dev.image && dev.image !== "" 
-      ? `<img src="${dev.image}" alt="${dev.name}" style="width: 100%; height: 100%; object-fit: contain;" onerror="handleImageError(this, '${dev.icon}')" />`
+    const mediaCompareHTML = dev.image && dev.image !== ""
+      ? `<img src="${dev.image}" alt="${dev.name}" loading="lazy" decoding="async" style="width: 100%; height: 100%; object-fit: contain;" onerror="handleImageError(this, '${dev.icon}')" />`
       : `<div style="font-size: 1.8rem; color: var(--primary-blue);"><i class="fa-solid ${dev.icon}"></i></div>`;
 
     colCard.innerHTML = `
@@ -967,7 +997,7 @@ function renderComparisonGridFromInputs() {
         </div>
       </div>
 
-      <a href="https://wa.me/2348092312691?text=${encodeURIComponent('Hello Tobex Gadgets! I want to order ' + dev.name + ' (' + dev.price + ')')}" target="_blank" class="btn-buy-wa" style="margin-top: auto;">
+      <a href="https://wa.me/2348092312691?text=${encodeURIComponent('Hello Tobex Gadgets! I want to order ' + dev.name + ' (' + dev.price + ')')}" target="_blank" rel="noopener noreferrer" class="btn-buy-wa" style="margin-top: auto;">
         <i class="fa-brands fa-whatsapp"></i> Order ${dev.name}
       </a>
     `;
@@ -983,14 +1013,14 @@ function renderProducts(category) {
   if (!container) return;
   container.innerHTML = "";
 
-  const filtered = category === "all" 
-    ? products 
+  const filtered = category === "all"
+    ? products
     : products.filter(function(p) { return p.category === category; });
 
   filtered.forEach(function(product) {
     const card = document.createElement("div");
     card.className = "product-card reveal-card";
-    
+
     const waBuyText = encodeURIComponent(
       "Hello Tobex Gadgets! I want to buy (Outright): " + product.name + " (" + product.price + ").\nMy City/State: "
     );
@@ -999,8 +1029,8 @@ function renderProducts(category) {
       "Hello Tobex Gadgets! I want to pay small small (Credit Direct BNPL link) for: " + product.name + " (" + product.price + ").\nMy City/State: "
     );
 
-    const mediaHTML = product.image && product.image !== "" 
-      ? `<img src="${product.image}" alt="${product.name} price in Nigeria - TOBEX GADGETS" class="product-thumb" loading="lazy" onerror="handleImageError(this, '${product.icon}')" />`
+    const mediaHTML = product.image && product.image !== ""
+      ? `<img src="${product.image}" alt="${product.name} price in Nigeria - TOBEX GADGETS" class="product-thumb" loading="lazy" decoding="async" onerror="handleImageError(this, '${product.icon}')" />`
       : `<div class="card-icon"><i class="fa-solid ${product.icon}"></i></div>`;
 
     card.innerHTML = `
@@ -1012,10 +1042,10 @@ function renderProducts(category) {
       <p class="card-desc">${product.desc}</p>
       <div class="card-price">${product.price}</div>
       <div class="card-cta-stack">
-        <a href="https://wa.me/2348092312691?text=${waBuyText}" target="_blank" class="btn-buy-wa">
+        <a href="https://wa.me/2348092312691?text=${waBuyText}" target="_blank" rel="noopener noreferrer" class="btn-buy-wa">
           <i class="fa-brands fa-whatsapp"></i> Buy Outright (Nationwide)
         </a>
-        <a href="https://wa.me/2348092312691?text=${waBnplText}" target="_blank" class="btn-buy-wa btn-bnpl">
+        <a href="https://wa.me/2348092312691?text=${waBnplText}" target="_blank" rel="noopener noreferrer" class="btn-buy-wa btn-bnpl">
           <i class="fa-solid fa-credit-card"></i> Pay Small Small (Credit Direct)
         </a>
       </div>
@@ -1049,29 +1079,37 @@ function setupScrollToTop() {
     document.body.prepend(progressBar);
   }
 
+  let ticking = false;
   window.addEventListener(
     "scroll",
     function() {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const docHeight =
-        document.documentElement.scrollHeight -
-        document.documentElement.clientHeight;
+      if (!ticking) {
+        window.requestAnimationFrame(function() {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+          const docHeight =
+            document.documentElement.scrollHeight -
+            document.documentElement.clientHeight;
 
-      if (progressBar && docHeight > 0) {
-        const scrollPercent = Math.min((scrollTop / docHeight) * 100, 100);
-        progressBar.style.width = scrollPercent + "%";
-      }
+          if (progressBar && docHeight > 0) {
+            const scrollPercent = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+            progressBar.style.width = scrollPercent.toFixed(1) + "%";
+          }
 
-      if (navbar) {
-        if (scrollTop > 40) {
-          navbar.classList.add("scrolled");
-        } else {
-          navbar.classList.remove("scrolled");
-        }
-      }
+          if (navbar) {
+            if (scrollTop > 40) {
+              navbar.classList.add("scrolled");
+            } else {
+              navbar.classList.remove("scrolled");
+            }
+          }
 
-      if (scrollBtn) {
-        scrollBtn.style.display = scrollTop > 300 ? "flex" : "none";
+          if (scrollBtn) {
+            scrollBtn.style.display = scrollTop > 300 ? "flex" : "none";
+          }
+
+          ticking = false;
+        });
+        ticking = true;
       }
     },
     { passive: true }

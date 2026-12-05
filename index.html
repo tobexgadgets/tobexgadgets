@@ -21,6 +21,11 @@
   <meta property="og:description" content="Shop clean UK-used & new iPhones, Samsung, MacBooks, student laptops & PS5. Pay outright or split payments in 1–6 months via Credit Direct Checkout anywhere in Nigeria." />
   <meta property="og:image" content="https://www.tobexgadgets.com.ng/apple-touch-icon.png" />
 
+  <!-- Preconnect Hints for Faster Mobile Loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+
   <!-- Unified Schema.org Structured Data (Store + Nationwide Credit Direct BNPL + FAQ Rich Snippets) -->
   <script type="application/ld+json">
   {
@@ -150,9 +155,10 @@
   }
   </script>
 
-  <!-- External Resources -->
+  <!-- Stylesheets (Non-blocking Font Load + Core CSS) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="style.css" />
 
   <!-- Microsoft Clarity Analytics -->
@@ -191,11 +197,11 @@
     </div>
 
     <div class="nav-actions-group">
-      <button id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Light/Dark Mode">
+      <button id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Light/Dark Mode" aria-label="Toggle Light/Dark Mode">
         <i class="fa-solid fa-moon" id="themeIcon"></i>
       </button>
 
-      <a href="https://wa.me/2348092312691" target="_blank" class="nav-whatsapp-btn">
+      <a href="https://wa.me/2348092312691" target="_blank" rel="noopener noreferrer" class="nav-whatsapp-btn">
         <i class="fa-brands fa-whatsapp"></i> Chat Us
       </a>
     </div>
@@ -251,7 +257,7 @@
     </div>
 
     <div style="text-align: center; margin-top: 22px;">
-      <a href="https://wa.me/2348092312691?text=Hello%20TOBEX%20GADGETS!%20I%20want%20to%20request%20a%20Credit%20Direct%20Checkout%20(Pay%20Small%20Small)%20payment%20link.%0A%0A-%20Device%20I%20Want%3A%20%0A-%20My%20City%2FState%3A%20" target="_blank" class="btn-main" style="max-width: 380px; margin: 0 auto;">
+      <a href="https://wa.me/2348092312691?text=Hello%20TOBEX%20GADGETS!%20I%20want%20to%20request%20a%20Credit%20Direct%20Checkout%20(Pay%20Small%20Small)%20payment%20link.%0A%0A-%20Device%20I%20Want%3A%20%0A-%20My%20City%2FState%3A%20" target="_blank" rel="noopener noreferrer" class="btn-main" style="max-width: 380px; margin: 0 auto;">
         <i class="fa-brands fa-whatsapp"></i> Request Credit Direct BNPL Link
       </a>
     </div>
@@ -271,7 +277,7 @@
           <h4 class="card-title">Installment Gadgets (Credit Direct)</h4>
           <p class="card-desc">Buy UK-used or brand-new iPhones, Samsung phones & laptops on monthly installments up to ₦1,000,000 from anywhere in Nigeria.</p>
         </div>
-        <a href="https://wa.me/2348092312691?text=Hello%20TOBEX%20GADGETS!%20I%20want%20to%20buy%20a%20gadget%20on%20installments%20via%20Credit%20Direct%20Checkout.%0A%0A-%20Device%20I%20Want%3A%20%0A-%20My%20State%3A%20" target="_blank" class="btn-buy-wa btn-bnpl" style="margin-top: 15px; text-decoration: none;">
+        <a href="https://wa.me/2348092312691?text=Hello%20TOBEX%20GADGETS!%20I%20want%20to%20buy%20a%20gadget%20on%20installments%20via%20Credit%20Direct%20Checkout.%0A%0A-%20Device%20I%20Want%3A%20%0A-%20My%20State%3A%20" target="_blank" rel="noopener noreferrer" class="btn-buy-wa btn-bnpl" style="margin-top: 15px; text-decoration: none;">
           <i class="fa-brands fa-whatsapp"></i> Start BNPL Application
         </a>
       </div>
@@ -282,7 +288,7 @@
           <h4 class="card-title">iPhone, Android & MacBook Repairs</h4>
           <p class="card-desc">Original screen replacement, battery replacement, charging port & internal hardware fixes at Computer Village, Ikeja or via dispatch/waybill.</p>
         </div>
-        <a href="https://wa.me/2348092312691?text=Hello%20TOBEX%20GADGETS!%20I%20need%20a%20phone%20or%20laptop%20repair%20quote.%0A%0A-%20Device%20Model%3A%20%0A-%20Issue%3A%20%0A-%20Location%3A%20" target="_blank" class="btn-buy-wa" style="margin-top: 15px; text-decoration: none;">
+        <a href="https://wa.me/2348092312691?text=Hello%20TOBEX%20GADGETS!%20I%20need%20a%20phone%20or%20laptop%20repair%20quote.%0A%0A-%20Device%20Model%3A%20%0A-%20Issue%3A%20%0A-%20Location%3A%20" target="_blank" rel="noopener noreferrer" class="btn-buy-wa" style="margin-top: 15px; text-decoration: none;">
           <i class="fa-brands fa-whatsapp"></i> Get Repair Quote
         </a>
       </div>
@@ -293,7 +299,7 @@
           <h4 class="card-title">Phone & Laptop Swap / Trade-In</h4>
           <p class="card-desc">Swap your current iPhone, Samsung, or MacBook for a higher model with transparent valuation in Ikeja or via interstate waybill.</p>
         </div>
-        <a href="https://wa.me/2348092312691?text=Hello%20TOBEX%20GADGETS!%20I%20want%20to%20swap%20my%20current%20device.%0A%0A-%20Current%20Device%20%26%20Condition%3A%20%0A-%20Device%20I%20Want%3A%20" target="_blank" class="btn-buy-wa" style="background: #f59e0b; color: #000; margin-top: 15px; text-decoration: none;">
+        <a href="https://wa.me/2348092312691?text=Hello%20TOBEX%20GADGETS!%20I%20want%20to%20swap%20my%20current%20device.%0A%0A-%20Current%20Device%20%26%20Condition%3A%20%0A-%20Device%20I%20Want%3A%20" target="_blank" rel="noopener noreferrer" class="btn-buy-wa" style="background: #f59e0b; color: #000; margin-top: 15px; text-decoration: none;">
           <i class="fa-brands fa-whatsapp"></i> Value My Device for Swap
         </a>
       </div>
@@ -313,7 +319,7 @@
           <h4 class="card-title"><i class="fa-solid fa-laptop"></i> UK-Used HP EliteBook & ProBook</h4>
           <p class="card-desc">Core i5 / i7, 8GB–16GB RAM, fast SSD storage—built for university students, NYSC members, coding, and office work.</p>
         </div>
-        <a href="https://wa.me/2348092312691?text=Hello%20TOBEX%20GADGETS!%20Please%20share%20available%20HP%20laptop%20prices%20(outright%20%26%20Credit%20Direct%20BNPL)." target="_blank" class="btn-buy-wa btn-bnpl" style="margin-top: 15px; text-decoration: none; text-align: center; width: 100%;">
+        <a href="https://wa.me/2348092312691?text=Hello%20TOBEX%20GADGETS!%20Please%20share%20available%20HP%20laptop%20prices%20(outright%20%26%20Credit%20Direct%20BNPL)." target="_blank" rel="noopener noreferrer" class="btn-buy-wa btn-bnpl" style="margin-top: 15px; text-decoration: none; text-align: center; width: 100%;">
           <i class="fa-brands fa-whatsapp"></i> Check HP Laptop Prices
         </a>
       </div>
@@ -323,7 +329,7 @@
           <h4 class="card-title"><i class="fa-solid fa-laptop-code"></i> UK-Used Dell Latitude Series</h4>
           <p class="card-desc">Long battery life and rugged chassis ideal for remote workers, analysts, and campus projects across Nigeria.</p>
         </div>
-        <a href="https://wa.me/2348092312691?text=Hello%20TOBEX%20GADGETS!%20Please%20share%20available%20Dell%20Latitude%20laptop%20prices." target="_blank" class="btn-buy-wa btn-bnpl" style="margin-top: 15px; text-decoration: none; text-align: center; width: 100%;">
+        <a href="https://wa.me/2348092312691?text=Hello%20TOBEX%20GADGETS!%20Please%20share%20available%20Dell%20Latitude%20laptop%20prices." target="_blank" rel="noopener noreferrer" class="btn-buy-wa btn-bnpl" style="margin-top: 15px; text-decoration: none; text-align: center; width: 100%;">
           <i class="fa-brands fa-whatsapp"></i> Check Dell Laptop Prices
         </a>
       </div>
@@ -333,7 +339,7 @@
           <h4 class="card-title"><i class="fa-brands fa-apple"></i> UK-Used & New MacBook Air / Pro</h4>
           <p class="card-desc">MacBook Air M1, M2, M3 & MacBook Pro models for creators, developers, and professionals—pay outright or pay small small.</p>
         </div>
-        <a href="https://wa.me/2348092312691?text=Hello%20TOBEX%20GADGETS!%20Please%20share%20available%20MacBook%20prices%20(outright%20%26%20Credit%20Direct%20BNPL)." target="_blank" class="btn-buy-wa btn-bnpl" style="margin-top: 15px; text-decoration: none; text-align: center; width: 100%;">
+        <a href="https://wa.me/2348092312691?text=Hello%20TOBEX%20GADGETS!%20Please%20share%20available%20MacBook%20prices%20(outright%20%26%20Credit%20Direct%20BNPL)." target="_blank" rel="noopener noreferrer" class="btn-buy-wa btn-bnpl" style="margin-top: 15px; text-decoration: none; text-align: center; width: 100%;">
           <i class="fa-brands fa-whatsapp"></i> Check MacBook Prices
         </a>
       </div>
@@ -348,11 +354,11 @@
     </div>
 
     <div class="filter-bar">
-      <button class="filter-btn active" data-category="all">All Gadgets</button>
-      <button class="filter-btn" data-category="iphones">iPhones</button>
-      <button class="filter-btn" data-category="samsung">Samsung Galaxy</button>
-      <button class="filter-btn" data-category="laptops">MacBooks & Laptops</button>
-      <button class="filter-btn" data-category="gaming">PS3 / PS4 / PS5</button>
+      <button type="button" class="filter-btn active" data-category="all">All Gadgets</button>
+      <button type="button" class="filter-btn" data-category="iphones">iPhones</button>
+      <button type="button" class="filter-btn" data-category="samsung">Samsung Galaxy</button>
+      <button type="button" class="filter-btn" data-category="laptops">MacBooks & Laptops</button>
+      <button type="button" class="filter-btn" data-category="gaming">PS3 / PS4 / PS5</button>
     </div>
 
     <div class="product-grid" id="productContainer">
@@ -370,15 +376,15 @@
     <div class="compare-container">
       <div class="compare-selectors-grid">
         <div class="form-group">
-          <label><i class="fa-solid fa-magnifying-glass"></i> Search Device 1</label>
+          <label for="compareInput1"><i class="fa-solid fa-magnifying-glass"></i> Search Device 1</label>
           <input type="text" id="compareInput1" class="search-compare-input" list="catalogList" placeholder="Type model (e.g. iPhone 13)..." autocomplete="off" />
         </div>
         <div class="form-group">
-          <label><i class="fa-solid fa-magnifying-glass"></i> Search Device 2</label>
+          <label for="compareInput2"><i class="fa-solid fa-magnifying-glass"></i> Search Device 2</label>
           <input type="text" id="compareInput2" class="search-compare-input" list="catalogList" placeholder="Type model (e.g. S23 Ultra)..." autocomplete="off" />
         </div>
         <div class="form-group">
-          <label><i class="fa-solid fa-magnifying-glass"></i> Device 3 (Optional)</label>
+          <label for="compareInput3"><i class="fa-solid fa-magnifying-glass"></i> Device 3 (Optional)</label>
           <input type="text" id="compareInput3" class="search-compare-input" list="catalogList" placeholder="Type 3rd model or leave blank..." autocomplete="off" />
         </div>
       </div>
@@ -386,7 +392,7 @@
       <datalist id="catalogList"></datalist>
 
       <div class="compare-action-wrapper">
-        <button id="triggerCompareBtn" class="btn-main compare-submit-btn">
+        <button type="button" id="triggerCompareBtn" class="btn-main compare-submit-btn">
           <i class="fa-solid fa-code-compare"></i> Compare Devices Now
         </button>
       </div>
@@ -418,7 +424,7 @@
           <div class="swap-step-item"><i class="fa-solid fa-circle-check"></i> Complete physical testing, pay the balance & pick up your upgrade</div>
         </div>
 
-        <a href="https://wa.me/2348092312691?text=Hello%20Tobex%20Gadgets!%20I%20want%20to%20swap%20my%20device.%20Here%20are%20the%20details:" target="_blank" class="btn-whatsapp-full">
+        <a href="https://wa.me/2348092312691?text=Hello%20Tobex%20Gadgets!%20I%20want%20to%20swap%20my%20device.%20Here%20are%20the%20details:" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-full">
           <i class="fa-brands fa-whatsapp"></i> Inquire About a Swap on WhatsApp
         </a>
       </div>
@@ -465,16 +471,16 @@
   </footer>
 
   <!-- Floating WhatsApp -->
-  <a href="https://wa.me/2348092312691?text=Hello%20Tobex%20Gadgets!%20I%20want%20to%20inquire%20about%20a%20gadget%20or%20Credit%20Direct%20BNPL." target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+  <a href="https://wa.me/2348092312691?text=Hello%20Tobex%20Gadgets!%20I%20want%20to%20inquire%20about%20a%20gadget%20or%20Credit%20Direct%20BNPL." target="_blank" rel="noopener noreferrer" class="whatsapp-float" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
   <!-- Floating Scroll-to-Top Button -->
-  <button id="backToTopBtn" onclick="scrollToTop()" title="Scroll to top">
+  <button type="button" id="backToTopBtn" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
     <i class="fa-solid fa-arrow-up"></i>
   </button>
 
   <!-- Script -->
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
