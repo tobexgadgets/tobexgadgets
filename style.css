@@ -1,4 +1,4 @@
-:root {
+::root {
   --bg-dark: #080c14;
   --card-dark: #0f172a;
   --card-border: rgba(255, 255, 255, 0.08);
@@ -130,6 +130,8 @@ html.js-reveal-ready .compare-column-card.is-visible {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: nowrap;
+  gap: 8px;
   padding: 12px 20px;
   background: var(--card-dark);
   border-bottom: 1px solid var(--card-border);
@@ -147,25 +149,40 @@ html.js-reveal-ready .compare-column-card.is-visible {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
+  flex-shrink: 1;
 }
 
 .brand-icon-box {
-  width: 34px;
-  height: 34px;
-  background: linear-gradient(135deg, #0066ff, #00c6ff);
-  border-radius: 8px;
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  background: #333333;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 11px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
-  font-size: 0.95rem;
-  box-shadow: 0 0 12px rgba(0, 102, 255, 0.4);
+  padding: 4px;
+  overflow: hidden;
+  box-shadow: 0 0 12px rgba(0, 102, 255, 0.3);
 }
+
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+  display: block;
+}
+
 
 .brand-text-glow {
   font-size: 1.15rem;
   font-weight: 800;
   letter-spacing: 0.8px;
+  white-space: nowrap;
   background: linear-gradient(135deg, #00c6ff 0%, #0066ff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -196,6 +213,7 @@ html.js-reveal-ready .compare-column-card.is-visible {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .theme-toggle-btn {
@@ -229,6 +247,7 @@ body.light-theme .theme-toggle-btn {
   border-radius: 8px;
   font-size: 0.8rem;
   font-weight: 700;
+  white-space: nowrap;
   text-decoration: none;
   display: flex;
   align-items: center;
@@ -840,6 +859,35 @@ body.light-theme .theme-toggle-btn {
 @media (max-width: 768px) {
   .nav-links {
     display: none;
+  }
+  .navbar {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .nav-brand {
+    gap: 7px;
+  }
+  .brand-icon-box {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+  }
+  .brand-text-glow {
+    font-size: 0.84rem;
+    letter-spacing: 0.2px;
+  }
+  .nav-actions-group {
+    gap: 5px;
+  }
+  .theme-toggle-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 0.8rem;
+  }
+  .nav-whatsapp-btn {
+    padding: 6px 8px;
+    font-size: 0.72rem;
+    gap: 4px;
   }
   .hero-dark h1 {
     font-size: 1.85rem;
